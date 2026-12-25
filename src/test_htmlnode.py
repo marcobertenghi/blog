@@ -1,6 +1,6 @@
 import unittest
 
-from htmlnode import HTMLNode, LeafNode
+from htmlnode import HTMLNode, LeafNode, ParentNode
 
 
 class TestHTMLNode(unittest.TestCase):
@@ -63,6 +63,117 @@ class TestLeafNode(unittest.TestCase):
 
     def test_leaf_to_html_no_value(self):
         node = LeafNode("p", None)
+        with self.assertRaises(ValueError):
+            node.to_html()
+
+
+class TestParentNode(unittest.TestCase):
+    def test_to_html_with_children(self):
+        child_node = LeafNode("span", "child")
+        parent_node = ParentNode("div", [child_node])
+        self.assertEqual(parent_node.to_html(), "<div><span>child</span></div>")
+
+    def test_to_html_with_grandchildren(self):
+        grandchild_node = LeafNode("b", "grandchild")
+        child_node = ParentNode("span", [grandchild_node])
+        parent_node = ParentNode("div", [child_node])
+        self.assertEqual(
+            parent_node.to_html(),
+            "<div><span><b>grandchild</b></span></div>",
+        )
+
+    def test_to_html_multiple_children(self):
+        node = ParentNode(
+            "p",
+            [
+                LeafNode("b", "Bold"),
+                LeafNode("i", "Italic"),
+                LeafNode("u", "Underline"),
+            ],
+        )
+        self.assertEqual(
+            node.to_html(),
+            "<p><b>Bold</b><i>Italic</i><u>Underline</u></p>",
+        )
+
+    def test_to_html_mixed_children(self):
+        node = ParentNode(
+            "p",
+            [
+                LeafNode(None, "This is "),
+                LeafNode("b", "bold"),
+                LeafNode(None, " and "),
+                LeafNode("i", "italic"),
+                LeafNode(None, "."),
+            ],
+        )
+        self.assertEqual(
+            node.to_html(),
+            "<p>This is <b>bold</b> and <i>italic</i>.</p>",
+        )
+
+    def test_to_html_with_props(self):
+        node = ParentNode(
+            "div",
+            [LeafNode("p", "Hello")],
+            {"class": "container", "id": "main"},
+        )
+        self.assertEqual(
+            node.to_html(),
+            '<div class="container" id="main"><p>Hello</p></div>',
+        )
+
+    def test_to_html_nested_props(self):
+        node = ParentNode(
+            "div",
+            [
+                ParentNode(
+                    "p",
+                    [
+                        LeafNode(None, "Visit "),
+                        LeafNode("a", "Google", {"href": "https://google.com"}),
+                    ],
+                    {"class": "intro"},
+                ),
+            ],
+            {"id": "main"},
+        )
+        self.assertEqual(
+            node.to_html(),
+            '<div id="main"><p class="intro">'
+            'Visit <a href="https://google.com">Google</a>'
+            "</p></div>",
+        )
+
+    def test_to_html_multiple_parents(self):
+        node = ParentNode(
+            "div",
+            [
+                ParentNode("p", [LeafNode("b", "First")]),
+                ParentNode("p", [LeafNode("i", "Second")]),
+            ],
+        )
+        self.assertEqual(
+            node.to_html(),
+            "<div><p><b>First</b></p><p><i>Second</i></p></div>",
+        )
+
+    def test_to_html_no_tag(self):
+        node = ParentNode(None, [LeafNode("p", "Hello")])
+        with self.assertRaises(ValueError):
+            node.to_html()
+
+    def test_to_html_no_children(self):
+        node = ParentNode("div", None)
+        with self.assertRaises(ValueError):
+            node.to_html()
+
+    def test_to_html_empty_children(self):
+        node = ParentNode("div", [])
+        self.assertEqual(node.to_html(), "<div></div>")
+
+    def test_to_html_invalid_child(self):
+        node = ParentNode("div", [LeafNode("p", None)])
         with self.assertRaises(ValueError):
             node.to_html()
 
