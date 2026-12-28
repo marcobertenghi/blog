@@ -1,9 +1,20 @@
-from textnode import TextNode, TextType
+import os
+import shutil
+
+from copystatic import copy_static
 
 
-def main():
-    node = TextNode("This is a text node", TextType.BOLD, "https://example.com")
-    print(node)
+def main() -> None:
+    source = "static"
+    destination = "public"
+
+    if not os.path.isdir(source):
+        raise NotADirectoryError(f"Invalid source directory: {source}")
+
+    if os.path.exists(destination):
+        shutil.rmtree(destination)
+
+    copy_static(source, destination)
 
 
 if __name__ == "__main__":
