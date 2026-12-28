@@ -1,6 +1,9 @@
 import unittest
 
-from block_markdown import markdown_to_blocks
+from block_markdown import (
+    markdown_to_blocks,
+    markdown_to_html_node,
+)
 from block_type import BlockType, block_to_block_type
 
 
@@ -329,6 +332,347 @@ class TestBlockToBlockType(unittest.TestCase):
     def test_mixed_list_types(self):
         block = "1. Apple\n- Banana\n3. Orange"
         self.assertEqual(block_to_block_type(block), BlockType.PARAGRAPH)
+
+
+class TestMarkdownToHTMLNode(unittest.TestCase):
+    # Paragraphs
+
+    def test_paragraphs(self):
+        md = """
+This is **bolded** paragraph
+text in a p
+tag here
+
+This is another paragraph with _italic_ text and `code` here
+"""
+        node = markdown_to_html_node(md)
+        html = node.to_html()
+
+        self.assertEqual(
+            html,
+            "<div><p>This is <b>bolded</b> paragraph text in a p tag here</p>"
+            "<p>This is another paragraph with <i>italic</i> text and "
+            "<code>code</code> here</p></div>",
+        )
+
+    def test_simple_paragraph(self):
+        md = "Hello world"
+        html = markdown_to_html_node(md).to_html()
+
+        self.assertEqual(html, "<div><p>Hello world</p></div>")
+
+    def test_multiline_paragraph(self):
+        md = "First line\nSecond line\nThird line"
+        html = markdown_to_html_node(md).to_html()
+
+        self.assertEqual(
+            html,
+            "<div><p>First line Second line Third line</p></div>",
+        )
+
+    def test_paragraph_with_link(self):
+        md = "Visit [Google](https://google.com) today."
+        html = markdown_to_html_node(md).to_html()
+
+        self.assertEqual(
+            html,
+            '<div><p>Visit <a href="https://google.com">Google</a> today.</p></div>',
+        )
+
+    # Headings
+
+    def test_heading(self):
+        md = "# Hello world"
+        html = markdown_to_html_node(md).to_html()
+
+        self.assertEqual(html, "<div><h1>Hello world</h1></div>")
+
+    def test_all_heading_levels(self):
+        for level in range(1, 7):
+            with self.subTest(level=level):
+                md = f"{'#' * level} Heading"
+                html = markdown_to_html_node(md).to_html()
+
+                self.assertEqual(
+                    html,
+                    f"<div><h{level}>Heading</h{level}></div>",
+                )
+
+    def test_heading_with_inline_markdown(self):
+        md = "## Hello **world** and _everyone_"
+        html = markdown_to_html_node(md).to_html()
+
+        self.assertEqual(
+            html,
+            "<div><h2>Hello <b>world</b> and <i>everyone</i></h2></div>",
+        )
+
+    def test_invalid_heading(self):
+        md = "####### Invalid heading"
+        html = markdown_to_html_node(md).to_html()
+
+        self.assertEqual(html, "<div><p>####### Invalid heading</p></div>")
+
+    # Quotes
+
+    def test_quote(self):
+        md = "> This is a quote"
+        html = markdown_to_html_node(md).to_html()
+
+        self.assertEqual(
+            html,
+            "<div><blockquote>This is a quote</blockquote></div>",
+        )
+
+    def test_multiline_quote(self):
+        md = "> First line\n> Second line\n> Third line"
+        html = markdown_to_html_node(md).to_html()
+
+        self.assertEqual(
+            html,
+            "<div><blockquote>First line Second line Third line</blockquote></div>",
+        )
+
+    def test_quote_without_spaces(self):
+        md = ">Hello\n>world"
+        html = markdown_to_html_node(md).to_html()
+
+        self.assertEqual(
+            html,
+            "<div><blockquote>Hello world</blockquote></div>",
+        )
+
+    def test_quote_with_inline_markdown(self):
+        md = "> This is **bold** and _italic_."
+        html = markdown_to_html_node(md).to_html()
+
+        self.assertEqual(
+            html,
+            "<div><blockquote>This is <b>bold</b> and "
+            "<i>italic</i>.</blockquote></div>",
+        )
+
+    # Code blocks
+
+    def test_codeblock(self):
+        md = """
+```
+This is text that _should_ remain
+the **same** even with inline stuff
+```
+"""
+        node = markdown_to_html_node(md)
+        html = node.to_html()
+
+        self.assertEqual(
+            html,
+            "<div><pre><code>This is text that _should_ remain\n"
+            "the **same** even with inline stuff\n</code></pre></div>",
+        )
+
+    def test_code_preserves_indentation(self):
+        md = "```\ndef hello():\n    print('Hello')\n```"
+        html = markdown_to_html_node(md).to_html()
+
+        self.assertEqual(
+            html,
+            "<div><pre><code>def hello():\n    print('Hello')\n</code></pre></div>",
+        )
+
+    def test_code_preserves_links(self):
+        md = "```\n[Google](https://google.com)\n```"
+        html = markdown_to_html_node(md).to_html()
+
+        self.assertEqual(
+            html,
+            "<div><pre><code>[Google](https://google.com)\n</code></pre></div>",
+        )
+
+    def test_empty_code_block(self):
+        md = "```\n```"
+        html = markdown_to_html_node(md).to_html()
+
+        self.assertEqual(html, "<div><pre><code></code></pre></div>")
+
+    # Unordered lists
+
+    def test_unordered_list(self):
+        md = "- Apple\n- Banana\n- Orange"
+        html = markdown_to_html_node(md).to_html()
+
+        self.assertEqual(
+            html,
+            "<div><ul><li>Apple</li><li>Banana</li><li>Orange</li></ul></div>",
+        )
+
+    def test_single_unordered_item(self):
+        md = "- Apple"
+        html = markdown_to_html_node(md).to_html()
+
+        self.assertEqual(html, "<div><ul><li>Apple</li></ul></div>")
+
+    def test_unordered_list_with_inline_markdown(self):
+        md = "- **Apple**\n- _Banana_\n- `Orange`"
+        html = markdown_to_html_node(md).to_html()
+
+        self.assertEqual(
+            html,
+            "<div><ul><li><b>Apple</b></li>"
+            "<li><i>Banana</i></li>"
+            "<li><code>Orange</code></li></ul></div>",
+        )
+
+    def test_unordered_list_with_link(self):
+        md = "- [Google](https://google.com)\n- Plain text"
+        html = markdown_to_html_node(md).to_html()
+
+        self.assertEqual(
+            html,
+            '<div><ul><li><a href="https://google.com">Google</a></li>'
+            "<li>Plain text</li></ul></div>",
+        )
+
+    # Ordered lists
+
+    def test_ordered_list(self):
+        md = "1. Apple\n2. Banana\n3. Orange"
+        html = markdown_to_html_node(md).to_html()
+
+        self.assertEqual(
+            html,
+            "<div><ol><li>Apple</li><li>Banana</li><li>Orange</li></ol></div>",
+        )
+
+    def test_single_ordered_item(self):
+        md = "1. Apple"
+        html = markdown_to_html_node(md).to_html()
+
+        self.assertEqual(html, "<div><ol><li>Apple</li></ol></div>")
+
+    def test_ordered_list_double_digits(self):
+        md = "\n".join(f"{i}. Item {i}" for i in range(1, 13))
+        html = markdown_to_html_node(md).to_html()
+
+        items = "".join(f"<li>Item {i}</li>" for i in range(1, 13))
+
+        self.assertEqual(html, f"<div><ol>{items}</ol></div>")
+
+    def test_ordered_list_with_inline_markdown(self):
+        md = "1. **First**\n2. _Second_\n3. `Third`"
+        html = markdown_to_html_node(md).to_html()
+
+        self.assertEqual(
+            html,
+            "<div><ol><li><b>First</b></li>"
+            "<li><i>Second</i></li>"
+            "<li><code>Third</code></li></ol></div>",
+        )
+
+    def test_ordered_list_with_periods(self):
+        md = "1. First sentence. Another sentence.\n2. Second item."
+        html = markdown_to_html_node(md).to_html()
+
+        self.assertEqual(
+            html,
+            "<div><ol><li>First sentence. Another sentence.</li>"
+            "<li>Second item.</li></ol></div>",
+        )
+
+    def test_invalid_ordered_list(self):
+        md = "1. Apple\n3. Banana"
+        html = markdown_to_html_node(md).to_html()
+
+        self.assertEqual(html, "<div><p>1. Apple 3. Banana</p></div>")
+
+    # Edge cases
+
+    def test_empty_document(self):
+        html = markdown_to_html_node("").to_html()
+
+        self.assertEqual(html, "<div></div>")
+
+    def test_whitespace_only(self):
+        md = "   \n\n   \n\n   "
+        html = markdown_to_html_node(md).to_html()
+
+        self.assertEqual(html, "<div></div>")
+
+    def test_excessive_newlines(self):
+        md = "\n\n# Heading\n\n\n\nParagraph\n\n\n\n"
+        html = markdown_to_html_node(md).to_html()
+
+        self.assertEqual(
+            html,
+            "<div><h1>Heading</h1><p>Paragraph</p></div>",
+        )
+
+    def test_unmatched_delimiter(self):
+        md = "This is **invalid Markdown"
+
+        with self.assertRaises(ValueError):
+            markdown_to_html_node(md)
+
+    # Integration tests
+
+    def test_multiple_block_types(self):
+        md = """
+# Hello world
+
+This is **bold** and _italic_.
+
+- Apple
+- Banana
+"""
+        html = markdown_to_html_node(md).to_html()
+
+        self.assertEqual(
+            html,
+            "<div><h1>Hello world</h1>"
+            "<p>This is <b>bold</b> and <i>italic</i>.</p>"
+            "<ul><li>Apple</li><li>Banana</li></ul></div>",
+        )
+
+    def test_complete_document(self):
+        md = """
+# My Website
+
+Welcome to my **website**.
+
+## Introduction
+
+This is _italic_ and `inline code`.
+
+> This is a quote
+> with **bold** text.
+
+- Apple
+- Banana
+
+1. First item
+2. Second item
+
+```
+print("Hello world")
+```
+
+Visit [Google](https://google.com).
+"""
+        html = markdown_to_html_node(md).to_html()
+
+        self.assertEqual(
+            html,
+            "<div>"
+            "<h1>My Website</h1>"
+            "<p>Welcome to my <b>website</b>.</p>"
+            "<h2>Introduction</h2>"
+            "<p>This is <i>italic</i> and <code>inline code</code>.</p>"
+            "<blockquote>This is a quote with <b>bold</b> text.</blockquote>"
+            "<ul><li>Apple</li><li>Banana</li></ul>"
+            "<ol><li>First item</li><li>Second item</li></ol>"
+            '<pre><code>print("Hello world")\n</code></pre>'
+            '<p>Visit <a href="https://google.com">Google</a>.</p>'
+            "</div>",
+        )
 
 
 if __name__ == "__main__":
