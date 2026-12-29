@@ -184,8 +184,47 @@ time { color: var(--muted); font: .875rem var(--mono); }
 .code svg { color: #cfa2ff; }
 .arrow { color: #777b85; transition: transform .15s; }
 .posts a:hover .arrow { transform: translateX(3px); color: var(--accent); }
-.archive { padding-top: 4rem; }
-.archive h1 { font-size: 2rem; }
+.archive, main > .empty-posts:first-child { padding-top: 4rem; }
+.section-heading h1 { font-size: 2rem; }
+.buffer {
+  font: 1rem/1.75 var(--mono);
+  background: #15161a;
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.buffer p {
+  margin: 0;
+  padding: 1rem 1rem 0 3.3rem;
+  position: relative;
+}
+.buffer p::before {
+  content: "1";
+  position: absolute;
+  left: 1.25rem;
+  color: var(--muted);
+}
+.buffer p::after {
+  content: "";
+  border-right: 2px solid var(--accent);
+  margin-left: 2px;
+}
+.tildes { padding: 0 0 .6rem 1.25rem; color: #777b85; }
+.statusline {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: #222329;
+  color: var(--copy);
+  font-size: .8rem;
+}
+.statusline span:first-child {
+  color: var(--paper);
+  background: var(--accent);
+  font-weight: 700;
+  padding: .2rem .85rem;
+}
+.statusline span:last-child { margin-left: auto; padding-right: 1rem; }
 input {
   width: min(45%, 17rem);
   font: .95rem var(--mono);
@@ -244,8 +283,13 @@ pre code { color: var(--text); line-height: 1.65; padding: 0; }
   .prompt { margin-bottom: .65rem; font-size: .9rem; }
   .section-heading h2 { font-size: 1.23rem; }
   .section-heading a { font-size: .82rem; }
-  .archive, article { padding-top: 2.5rem; margin-top: 0; }
-  .archive h1 { font-size: 1.3rem; }
+  .archive, main > .empty-posts:first-child, article { padding-top: 2.5rem; margin-top: 0; }
+  .section-heading h1 { font-size: 1.3rem; }
+  .buffer { font-size: .88rem; }
+  .buffer p { padding-left: 2.4rem; }
+  .buffer p::before { left: .9rem; }
+  .tildes { padding-left: .9rem; }
+  .statusline { gap: .65rem; font-size: .73rem; }
   .posts a { grid-template-columns: auto 1fr auto; gap: .55rem .9rem; padding: 1.15rem 0; }
   .post-title { grid-area: 1 / 1 / 2 / 3; font-size: 1.06rem; }
   .posts time { grid-area: 2 / 1; }

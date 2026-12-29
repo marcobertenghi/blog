@@ -84,6 +84,25 @@ class TestBlog(unittest.TestCase):
 
     def test_no_posts(self):
         generate_site(self.content, self.output, "/")
-        self.assertIn("New posts coming soon", (self.output / "index.html").read_text())
+        for path in ("index.html", "posts/index.html"):
+            html = (self.output / path).read_text()
+            self.assertIn("My first post will appear here.", html)
+            self.assertIn('href="/feed.xml">Follow via RSS', html)
+            self.assertEqual(html.count("<h1>"), 1)
+            self.assertNotIn("View all", html)
+            self.assertNotIn('type="search"', html)
         self.assertTrue((self.output / "about/index.html").exists())
         self.assertEqual(ET.parse(self.output / "feed.xml").findall("channel/item"), [])
+
+    def test_first_post_replaces_placeholder(self):
+        self.add_post("debut", 1)
+        generate_site(self.content, self.output, "/blog/")
+        for path in ("index.html", "posts/index.html"):
+            html = (self.output / path).read_text()
+            self.assertNotIn("empty-posts", html)
+            self.assertIn('href="/blog/posts/debut/"', html)
+        self.assertIn("Latest posts", (self.output / "index.html").read_text())
+        self.assertIn('type="search"', (self.output / "posts/index.html").read_text())
+        self.assertEqual(
+            len(ET.parse(self.output / "feed.xml").findall("channel/item")), 1
+        )

@@ -4,47 +4,5 @@
     <title>Marco Bertenghi</title>
     <link>https://marcobertenghi.github.io/blog/</link>
     <description>Technical notes by Marco Bertenghi</description>
-    <item>
-      <title>A project-wide search in Neovim without plugins</title>
-      <link>https://marcobertenghi.github.io/blog/posts/neovim-quickfix/</link>
-      <guid>https://marcobertenghi.github.io/blog/posts/neovim-quickfix/</guid>
-      <category>Neovim</category>
-      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Drawing a map of my homelab</title>
-      <link>https://marcobertenghi.github.io/blog/posts/homelab-map/</link>
-      <guid>https://marcobertenghi.github.io/blog/posts/homelab-map/</guid>
-      <category>Homelab</category>
-      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Writing pentest notes that survive a handoff</title>
-      <link>https://marcobertenghi.github.io/blog/posts/pentest-notes/</link>
-      <guid>https://marcobertenghi.github.io/blog/posts/pentest-notes/</guid>
-      <category>Pentesting</category>
-      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Formatting satoshis without floating point</title>
-      <link>https://marcobertenghi.github.io/blog/posts/bitcoin-integers/</link>
-      <guid>https://marcobertenghi.github.io/blog/posts/bitcoin-integers/</guid>
-      <category>Bitcoin</category>
-      <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Why my CSS worked locally but vanished on GitHub Pages</title>
-      <link>https://marcobertenghi.github.io/blog/posts/paths/</link>
-      <guid>https://marcobertenghi.github.io/blog/posts/paths/</guid>
-      <category>Programming</category>
-      <pubDate>Mon, 09 Nov 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>From Markdown to a personal blog</title>
-      <link>https://marcobertenghi.github.io/blog/posts/first-post/</link>
-      <guid>https://marcobertenghi.github.io/blog/posts/first-post/</guid>
-      <category>Programming</category>
-      <pubDate>Sun, 25 Oct 2026 00:00:00 GMT</pubDate>
-    </item>
   </channel>
 </rss>

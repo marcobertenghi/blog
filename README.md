@@ -32,14 +32,14 @@ Run `./main.sh` from the repository root and open [the local preview](http://127
 
 ## Publish on GitHub Pages
 
-Before the first push, review the About page and replace or remove the six sample posts. The site publishes from `docs/`. Make changes in the source files and regenerate the output.
+The first post automatically replaces the placeholder. The site publishes from `docs/`. Make changes in the source files and regenerate the output.
 
 ```sh
 bash test.sh && ./build.sh
 git status --short
 ```
 
-For the initial redesign, stage the complete set of source and output changes with `git add .gitignore README.md '*.html' main.sh src content static docs`. For a routine post, the shorter command below covers the Markdown, images and rebuilt site. Review the staged files before pushing.
+Stage the Markdown, images and rebuilt site. Review the staged files before pushing.
 
 ```sh
 git add content/posts static/images docs
@@ -53,6 +53,6 @@ The production build uses `/blog/` for [GitHub Pages](https://marcobertenghi.git
 ## Customize the site
 
 - Edit `content/index.md` for the greeting and `content/about/index.md` for the bio.
-- Edit `template.html` for shared navigation, `home.html` for the homepage and `archive.html` for the post archive.
+- Edit `template.html` for navigation and `home.html` for the introduction. The post lists use `latest.html`, `archive.html` or `empty-posts.html`.
 - Adjust the palette and layout in `static/index.css`. The locally hosted Inter and JetBrains Mono fonts include their licenses in `static/fonts/`.
 - Edit `src/gencontent.py` for topic icons, RSS and page generation. Only archive search uses JavaScript.

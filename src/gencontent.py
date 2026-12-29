@@ -74,16 +74,22 @@ class Post:
         )
 
 
-def post_list(posts: list[Post]) -> str:
+def post_list(posts: list[Post], *, latest: bool = False) -> str:
     if not posts:
-        return "<p>New posts coming soon.</p>"
+        empty = Path("empty-posts.html").read_text(encoding="utf-8")
+        return empty.replace("{{ Heading }}", "h2" if latest else "h1")
+    template = Path("latest.html" if latest else "archive.html").read_text(
+        encoding="utf-8"
+    )
     rows = [
         f'<li><a href="{post.url}">{post.time_html()}'
         f'<span class="post-title">{escape(post.title)}</span>{post.topic_html()}'
         '<svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a></li>'
         for post in posts
     ]
-    return '<ul class="posts">' + "\n".join(rows) + "</ul>"
+    return template.replace(
+        "{{ Posts }}", '<ul class="posts">' + "\n".join(rows) + "</ul>"
+    )
 
 
 def write_feed(posts: list[Post], destination: Path) -> None:
@@ -132,7 +138,7 @@ def generate_site(content: Path, destination: Path, basepath: str) -> None:
 
     intro = render((content / "index.md").read_text(encoding="utf-8"))
     home = Path("home.html").read_text(encoding="utf-8")
-    home = home.replace("{{ Posts }}", post_list(posts[:5])).replace(
+    home = home.replace("{{ Posts }}", post_list(posts[:5], latest=True)).replace(
         "{{ Intro }}", intro
     )
     write("index.html", AUTHOR, "home", home)
@@ -149,13 +155,7 @@ def generate_site(content: Path, destination: Path, basepath: str) -> None:
             f"<article>{render(body)}</article>",
         )
 
-    archive = Path("archive.html").read_text(encoding="utf-8")
-    write(
-        "posts/index.html",
-        f"Posts · {AUTHOR}",
-        "posts",
-        archive.replace("{{ Posts }}", post_list(posts)),
-    )
+    write("posts/index.html", f"Posts · {AUTHOR}", "posts", post_list(posts))
     for post in posts:
         article = (
             '<article><a class="back" href="/posts/">← All posts</a>'
