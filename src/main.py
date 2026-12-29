@@ -2,7 +2,7 @@ import os
 import shutil
 
 from copystatic import copy_static
-from gencontent import generate_page
+from gencontent import generate_pages_recursive
 
 
 def main() -> None:
@@ -17,9 +17,7 @@ def main() -> None:
 
     copy_static(source, destination)
 
-    generate_page(
-        "content/index.md", "template.html", os.path.join(destination, "index.html")
-    )
+    generate_pages_recursive("content", "template.html", destination)
 
 
 if __name__ == "__main__":
