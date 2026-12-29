@@ -1,5 +1,6 @@
 import os
 import shutil
+import sys
 
 from copystatic import copy_static
 from gencontent import generate_pages_recursive
@@ -7,7 +8,9 @@ from gencontent import generate_pages_recursive
 
 def main() -> None:
     source = "static"
-    destination = "public"
+    destination = "docs"
+
+    basepath = sys.argv[1] if len(sys.argv) > 1 else "/"
 
     if not os.path.isdir(source):
         raise NotADirectoryError(f"Invalid source directory: {source}")
@@ -17,7 +20,7 @@ def main() -> None:
 
     copy_static(source, destination)
 
-    generate_pages_recursive("content", "template.html", destination)
+    generate_pages_recursive("content", "template.html", destination, basepath)
 
 
 if __name__ == "__main__":

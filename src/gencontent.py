@@ -17,7 +17,9 @@ def extract_title(markdown: str) -> str:
     raise ValueError("No H1 title found")
 
 
-def generate_page(from_path: str, template_path: str, dest_path: str) -> None:
+def generate_page(
+    from_path: str, template_path: str, dest_path: str, basepath: str
+) -> None:
     print(
         f"Generating page to: {dest_path} from input: {from_path} and template: {template_path}"
     )
@@ -31,7 +33,12 @@ def generate_page(from_path: str, template_path: str, dest_path: str) -> None:
     title = extract_title(markdown)
     html = markdown_to_html_node(markdown).to_html()
 
-    page = template.replace("{{ Title }}", title).replace("{{ Content }}", html)
+    page = (
+        template.replace("{{ Title }}", title)
+        .replace("{{ Content }}", html)
+        .replace('href="/', f'href="{basepath}')
+        .replace('src="/', f'src="{basepath}')
+    )
 
     directory_path = os.path.dirname(dest_path)
 
@@ -43,7 +50,7 @@ def generate_page(from_path: str, template_path: str, dest_path: str) -> None:
 
 
 def generate_pages_recursive(
-    dir_path_content: str, template_path: str, dest_dir_path: str
+    dir_path_content: str, template_path: str, dest_dir_path: str, basepath: str
 ) -> None:
 
     contents = os.listdir(dir_path_content)
@@ -57,8 +64,9 @@ def generate_pages_recursive(
                 str(source_path),
                 template_path,
                 str(destination_path.with_suffix(".html")),
+                basepath,
             )
         elif source_path.is_dir():
             generate_pages_recursive(
-                str(source_path), template_path, str(destination_path)
+                str(source_path), template_path, str(destination_path), basepath
             )
