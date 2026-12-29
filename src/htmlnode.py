@@ -1,3 +1,6 @@
+from html import escape
+
+
 class HTMLNode:
     def __init__(
         self,
@@ -17,7 +20,7 @@ class HTMLNode:
     def props_to_html(self):
         if self.props is None or not self.props:
             return ""
-        return "".join(f' {key}="{value}"' for key, value in self.props.items())
+        return "".join(f' {key}="{escape(value)}"' for key, value in self.props.items())
 
     def __repr__(self):
         return (
@@ -36,10 +39,13 @@ class LeafNode(HTMLNode):
         if self.value is None:
             raise ValueError("LeafNode must have a value")
 
+        text = escape(self.value, quote=False)
         if self.tag is None:
-            return self.value
+            return text
+        if self.tag == "img":
+            return f"<img{self.props_to_html()}>"
 
-        return f"<{self.tag}{self.props_to_html()}>{self.value}</{self.tag}>"
+        return f"<{self.tag}{self.props_to_html()}>{text}</{self.tag}>"
 
 
 class ParentNode(HTMLNode):

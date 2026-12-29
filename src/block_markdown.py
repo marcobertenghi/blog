@@ -1,20 +1,35 @@
-from block_type import BlockType, block_to_block_type
+from block_type import FENCE, BlockType, block_to_block_type
 from extract_markdown import text_to_textnodes
 from htmlnode import HTMLNode, ParentNode
 from textnode import TextNode, TextType, text_node_to_html_node
 
 
 def markdown_to_blocks(markdown: str) -> list[str]:
-    new_blocks = []
-    blocks = markdown.split("\n\n")
-
-    for block in blocks:
-        block = block.strip()
-        if not block:
-            continue
-        new_blocks.append(block)
-
-    return new_blocks
+    blocks = []
+    lines = []
+    in_code = False
+    for line in markdown.splitlines():
+        if in_code:
+            lines.append(line)
+            if line == "```":
+                blocks.append("\n".join(lines))
+                lines = []
+                in_code = False
+        elif FENCE.fullmatch(line):
+            if lines:
+                blocks.append("\n".join(lines).strip())
+            lines = [line]
+            in_code = True
+        elif line.strip():
+            lines.append(line)
+        elif lines:
+            blocks.append("\n".join(lines).strip())
+            lines = []
+    if in_code:
+        raise ValueError("Unclosed code fence")
+    if lines:
+        blocks.append("\n".join(lines).strip())
+    return blocks
 
 
 def text_to_children(text: str) -> list[HTMLNode]:
@@ -44,7 +59,7 @@ def quote_to_html_node(block: str) -> HTMLNode:
 
 
 def code_to_html_node(block: str) -> HTMLNode:
-    text = block[4:-3]
+    text = block.split("\n", 1)[1][:-3]
     text_node = TextNode(text, TextType.CODE)
     code_node = text_node_to_html_node(text_node)
     return ParentNode("pre", [code_node])

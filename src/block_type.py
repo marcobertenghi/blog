@@ -1,6 +1,8 @@
 import re
 from enum import Enum
 
+FENCE = re.compile(r"```[\w.+#-]*")
+
 
 class BlockType(Enum):
     PARAGRAPH = "paragraph"
@@ -17,7 +19,7 @@ def block_to_block_type(block: str) -> BlockType:
 
     lines = block.splitlines()
 
-    if len(lines) >= 2 and lines[0] == lines[-1] == "```":
+    if len(lines) >= 2 and FENCE.fullmatch(lines[0]) and lines[-1] == "```":
         return BlockType.CODE
 
     if lines and all(line.startswith(">") for line in lines):

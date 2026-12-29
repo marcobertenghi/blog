@@ -1,26 +1,33 @@
-import os
+import argparse
 import shutil
-import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from copystatic import copy_static
-from gencontent import generate_pages_recursive
+from gencontent import generate_site
 
 
 def main() -> None:
-    source = "static"
-    destination = "docs"
+    parser = argparse.ArgumentParser(description="Build the blog.")
+    parser.add_argument("basepath", nargs="?", default="/")
+    parser.add_argument(
+        "--preview", action="store_true", help="Write to .preview instead of docs"
+    )
+    args = parser.parse_args()
+    basepath = "/" + args.basepath.strip("/")
+    if basepath != "/":
+        basepath += "/"
+    destination = Path(".preview" if args.preview else "docs")
 
-    basepath = sys.argv[1] if len(sys.argv) > 1 else "/"
-
-    if not os.path.isdir(source):
-        raise NotADirectoryError(f"Invalid source directory: {source}")
-
-    if os.path.exists(destination):
-        shutil.rmtree(destination)
-
-    copy_static(source, destination)
-
-    generate_pages_recursive("content", "template.html", destination, basepath)
+    # A malformed draft should leave the last successful build intact.
+    with TemporaryDirectory(dir=".") as temporary:
+        output = Path(temporary)
+        copy_static("static", temporary)
+        generate_site(Path("content"), output, basepath)
+        if destination.exists():
+            shutil.rmtree(destination)
+        output.rename(destination)
+    print(f"Built {destination} for {basepath}")
 
 
 if __name__ == "__main__":
