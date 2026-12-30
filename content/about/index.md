@@ -1,6 +1,6 @@
 # About me
 
-I’m Marco Bertenghi. I like my terminals dark, my keybindings familiar, and my weekends long enough to fix whatever I broke in the homelab.
+I’m Marco. Penetration Tester by day, nerd by night. I like my terminals dark, my keybindings familiar, and my weekends long enough to fix whatever I broke in the homelab.
 
 This is where I keep the notes I wish I’d had at the start of a project. Sometimes that’s a single Neovim command. Sometimes it’s a diagram of how two machines talk to each other, with an arrow I had pointing the wrong way.
 
