@@ -17,6 +17,7 @@ TOPICS = {
     "Pentesting": "shield",
     "Bitcoin": "bitcoin",
     "Programming": "code",
+    "AI": "robot",
 }
 # Restrict prefixing to real tags. Code samples can contain literal href="/...".
 LOCAL_URL = re.compile(r'(<(?:a|img|script|link)\b[^>]*?\s(?:href|src)=")/(?!/)')

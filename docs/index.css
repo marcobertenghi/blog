@@ -182,6 +182,7 @@ time { color: var(--muted); font: .875rem var(--mono); }
 .shield svg { color: #ff8581; }
 .bitcoin svg { color: #ffb344; }
 .code svg { color: #cfa2ff; }
+.robot svg { color: #ffa1c6; }
 .arrow { color: #777b85; transition: transform .15s; }
 .posts a:hover .arrow { transform: translateX(3px); color: var(--accent); }
 .archive, main > .empty-posts:first-child { padding-top: 4rem; }

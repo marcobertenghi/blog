@@ -29,7 +29,7 @@ What took me three steps yesterday takes one today.
 Use `:copen` to open the quickfix window.
 ```
 
-Use a plain-text title and one topic. Neovim, Pentesting, Homelab, Programming and Bitcoin have custom icons. Any other topic gets a tag icon. The most recent five posts appear on the homepage. The archive and RSS feed include every post, including future dates. Keep drafts outside `content/` and out of the public repository.
+Use a plain-text title and one topic. `Neovim`, `Pentesting`, `Homelab`, `Programming`, `AI` and `Bitcoin` have custom icons. Any other topic gets a tag icon. The most recent five posts appear on the homepage. The archive and RSS feed include every post, including future dates. Keep drafts outside `content/` and out of the public repository.
 
 Leave a blank line between blocks. Use backticks around identifiers with underscores. For syntax highlighting, add `python`, `go`, `c` or `html` after the opening backticks. Other languages and unlabelled blocks stay plain.
 
