@@ -1,6 +1,15 @@
 # Marco Bertenghi’s blog
 
-A static blog built with Python 3.10 or newer and the standard library. The generator started as a [Boot.dev project](https://www.boot.dev/courses/build-static-site-generator-python).
+A static blog built with Python 3.10+ and Pygments, based on a [Boot.dev project](https://www.boot.dev/courses/build-static-site-generator-python).
+
+## Set up once
+
+Run these commands from the project root. The build, preview and test scripts use `.venv` automatically.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
 
 ## Write a post
 
@@ -22,13 +31,20 @@ Use `:copen` to open the quickfix window.
 
 Use a plain-text title and one topic. Neovim, Pentesting, Homelab, Programming and Bitcoin have custom icons. Any other topic gets a tag icon. The most recent five posts appear on the homepage. The archive and RSS feed include every post, including future dates. Keep drafts outside `content/` and out of the public repository.
 
-Leave a blank line between blocks. The parser supports headings, paragraphs, quotes, lists, bold, italics, links, images, inline code and triple-backtick code blocks. Use backticks around identifiers with underscores. Language names on fences are optional. Code is displayed as plain text.
+Leave a blank line between blocks. Use backticks around identifiers with underscores. For syntax highlighting, add `python`, `go`, `c` or `html` after the opening backticks. Other languages and unlabelled blocks stay plain.
+
+````markdown
+```python
+def greet(name):
+    print(f"Hello, {name}!")
+```
+````
 
 Put images in `static/images/` and use `![Diagram](/images/diagram.png)`. Write internal links like `[About](/about/)`. The build adds the GitHub Pages prefix.
 
 ## Preview
 
-Run `./main.sh` from the repository root and open [the local preview](http://127.0.0.1:8888/). After an edit, run `python3 src/main.py --preview` in another terminal and refresh. Stop the server with Ctrl+C.
+Run `./main.sh` from the repository root and open [the local preview](http://127.0.0.1:8888/). After an edit, run `.venv/bin/python src/main.py --preview` in another terminal and refresh. Stop the server with Ctrl+C.
 
 ## Publish on GitHub Pages
 

@@ -12,8 +12,40 @@ class TestCodeExamples(unittest.TestCase):
         source = "Before\n```html\n  <a>\n\n  &\n```\nAfter"
         self.assertEqual(
             markdown_to_html_node(source).to_html(),
-            "<div><p>Before</p><pre><code>  &lt;a&gt;\n\n  &amp;\n</code></pre><p>After</p></div>",
+            '<div><p>Before</p><pre><code class="language-html">'
+            '  &lt;<span class="tok-keyword">a</span>&gt;\n\n  &amp;\n'
+            "</code></pre><p>After</p></div>",
         )
+
+    def test_highlighting_preserves_source_without_line_numbers(self):
+        examples = {
+            "python": '\n# Hello\ndef greet(name):\n    print(f"Hi {name}")\n\n',
+            "go": 'package main\n\nfunc main() {\n\tprintln("hello")\n}\n',
+            "c": "#include <stdio.h>\nint main(void) { return 0; }\n",
+            "html": '<a href="/about/">A &amp; B</a>\n<script>hello()</script>\n',
+        }
+        for language, text in examples.items():
+            with self.subTest(language=language):
+                html = markdown_to_html_node(f"```{language}\n{text}```").to_html()
+                root = ET.fromstring(html)
+                code = root.find("pre/code")
+                self.assertEqual(code.get("class"), f"language-{language}")
+                self.assertIsNotNone(code.find('span[@class="tok-keyword"]'))
+                self.assertEqual("".join(root.itertext()), text)
+                self.assertEqual({child.tag for child in code}, {"span"})
+
+    def test_unsupported_or_missing_language_is_plain_text(self):
+        for language in ("", "unknown", "text"):
+            with self.subTest(language=language):
+                source = f"```{language}\n<x> & 1\n```"
+                self.assertEqual(
+                    markdown_to_html_node(source).to_html(),
+                    "<div><pre><code>&lt;x&gt; &amp; 1\n</code></pre></div>",
+                )
+
+    def test_inline_code_is_unchanged(self):
+        html = markdown_to_html_node("`print(42)`").to_html()
+        self.assertEqual(html, "<div><p><code>print(42)</code></p></div>")
 
     def test_unclosed_fence(self):
         with self.assertRaisesRegex(ValueError, "Unclosed code fence"):

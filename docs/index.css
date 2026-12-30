@@ -262,6 +262,11 @@ code, pre { background: var(--surface); border-radius: .35rem; }
 code { font: .89em var(--mono); padding: .12em .33em; color: #ffc392; }
 pre { padding: 1.2rem; overflow: auto; border: 1px solid var(--rule); tab-size: 4; }
 pre code { color: var(--text); line-height: 1.65; padding: 0; }
+pre .tok-keyword { color: var(--accent); }
+pre .tok-string { color: #f2ce96; }
+pre .tok-function, pre .tok-attribute { color: #91c7ff; }
+pre .tok-number { color: #c5abff; }
+pre .tok-comment { color: var(--muted); font-style: italic; }
 
 @media (max-width: 850px) {
   .intro p { font-size: 1.05rem; }

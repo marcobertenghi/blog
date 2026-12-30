@@ -1,7 +1,8 @@
 from block_type import FENCE, BlockType, block_to_block_type
 from extract_markdown import text_to_textnodes
+from highlighting import code_node
 from htmlnode import HTMLNode, ParentNode
-from textnode import TextNode, TextType, text_node_to_html_node
+from textnode import text_node_to_html_node
 
 
 def markdown_to_blocks(markdown: str) -> list[str]:
@@ -59,10 +60,9 @@ def quote_to_html_node(block: str) -> HTMLNode:
 
 
 def code_to_html_node(block: str) -> HTMLNode:
-    text = block.split("\n", 1)[1][:-3]
-    text_node = TextNode(text, TextType.CODE)
-    code_node = text_node_to_html_node(text_node)
-    return ParentNode("pre", [code_node])
+    opening, body = block.split("\n", 1)
+    language = opening.removeprefix("```").lower()
+    return ParentNode("pre", [code_node(body.removesuffix("```"), language)])
 
 
 def unordered_list_to_html_node(block: str) -> HTMLNode:
