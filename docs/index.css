@@ -156,7 +156,7 @@ footer {
 }
 .section-heading a:hover, .back:hover { color: var(--text); }
 .section-heading svg { width: 1.1rem; }
-.latest .prompt {
+.section-heading .prompt {
   margin: 0 auto 0 0;
   color: var(--muted);
   font-size: .875rem;
@@ -191,6 +191,7 @@ time { color: var(--muted); font: .875rem var(--mono); }
 .arrow { color: #777b85; transition: transform .15s; }
 .posts a:hover .arrow { transform: translateX(3px); color: var(--accent); }
 .archive, main > .empty-posts:first-child { padding-top: 4rem; }
+.archive :is(h1, .prompt) { flex-shrink: 0; }
 .section-heading h1 { font-size: 2rem; }
 .buffer {
   font: 1rem/1.75 var(--mono);
@@ -233,6 +234,7 @@ time { color: var(--muted); font: .875rem var(--mono); }
 .statusline span:last-child { margin-left: auto; padding-right: 1rem; }
 input {
   width: min(45%, 17rem);
+  min-width: 0;
   font: .95rem var(--mono);
   color: var(--text);
   padding: .55rem .85rem;
@@ -294,8 +296,8 @@ pre .tok-comment { color: var(--muted); font-style: italic; }
   .prompt { margin-bottom: .65rem; font-size: .9rem; }
   .section-heading h2 { font-size: 1.23rem; }
   .section-heading a { font-size: .82rem; }
-  .latest { flex-wrap: wrap; row-gap: .55rem; }
-  .latest .prompt { order: 1; width: 100%; }
+  .latest, .archive .section-heading { flex-wrap: wrap; row-gap: .55rem; }
+  .section-heading .prompt { order: 1; width: 100%; }
   .archive, main > .empty-posts:first-child, article { padding-top: 2.5rem; margin-top: 0; }
   .section-heading h1 { font-size: 1.3rem; }
   .buffer { font-size: .88rem; }
