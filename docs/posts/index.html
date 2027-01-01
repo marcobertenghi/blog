@@ -49,19 +49,15 @@
         </a>
       </div>
     </header>
-    <main id="main"><section class="empty-posts">
+    <main id="main"><section class="archive">
   <div class="section-heading">
-    <h1>Posts</h1>
-    <a href="/blog/feed.xml">Follow via RSS <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <h1>All posts</h1>
+    <input type="search" aria-label="Search titles, dates and topics" placeholder="Search posts…" hidden />
   </div>
-  <div class="buffer">
-    <p>My first post will appear here.</p>
-    <div class="tildes" aria-hidden="true">~<br>~</div>
-    <div class="statusline" aria-hidden="true">
-      <span>INSERT</span> first-post.md [+] <span>1:32</span>
-    </div>
-  </div>
+  <ul class="posts"><li><a href="/blog/posts/mythos/"><time datetime="2027-01-01">Jan 01, 2027</time><span class="post-title">Mythos, from a penetration tester’s perspective</span><span class="topic shield"><svg aria-hidden="true"><use href="#shield"/></svg>Pentesting</span><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a></li></ul>
+  <p role="status" hidden>No posts match your search.</p>
 </section>
+<script src="/blog/search.js"></script>
 </main>
     <footer>
       <span>© Marco Bertenghi</span>

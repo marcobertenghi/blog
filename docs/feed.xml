@@ -4,5 +4,12 @@
     <title>Marco Bertenghi</title>
     <link>https://marcobertenghi.github.io/blog/</link>
     <description>Technical notes by Marco Bertenghi</description>
+    <item>
+      <title>Mythos, from a penetration tester’s perspective</title>
+      <link>https://marcobertenghi.github.io/blog/posts/mythos/</link>
+      <guid>https://marcobertenghi.github.io/blog/posts/mythos/</guid>
+      <category>Pentesting</category>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+    </item>
   </channel>
 </rss>
